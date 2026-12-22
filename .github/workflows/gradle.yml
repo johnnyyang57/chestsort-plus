@@ -2,9 +2,10 @@ name: gradle build
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "feature/language-files" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -26,8 +27,8 @@ jobs:
       - name: build
         run: ./gradlew build
 
-      - name: upload release apk
+      - name: upload plugin jar
         uses: actions/upload-artifact@v7
         with:
-          name: build
+          name: chestsort-plus
           path: plugin/build/libs/*.jar
