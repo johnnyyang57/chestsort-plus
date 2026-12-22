@@ -4,7 +4,6 @@ import com.google.gson.JsonParser;
 import com.uravgcode.chestsortplus.ChestSortPlus;
 import com.uravgcode.chestsortplus.PluginInfo;
 import net.kyori.adventure.audience.Audience;
-import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.apache.maven.artifact.versioning.ComparableVersion;
@@ -15,7 +14,6 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
-import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 @NullMarked
