@@ -1,5 +1,6 @@
 package com.uravgcode.chestsortplus;
 
+import com.uravgcode.chestsortplus.command.AutoDepositCommand;
 import com.uravgcode.chestsortplus.command.ChestSortCommand;
 import com.uravgcode.chestsortplus.comparator.ItemComparator;
 import com.uravgcode.chestsortplus.comparator.MaterialComparator;
@@ -56,9 +57,12 @@ public class ChestSortPlus extends JavaPlugin implements Listener {
     public void onEnable() {
         // Register through the plugin lifecycle manager so Paper registers the
         // command as part of the enabled plugin's command lifecycle.
-        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, commands ->
-            commands.registrar().register(new ChestSortCommand().build())
-        );
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, commands -> {
+            commands.registrar().register(new ChestSortCommand().build());
+            final var autoDepositCommand = new AutoDepositCommand();
+            commands.registrar().register(autoDepositCommand.build("AutoDeposit"));
+            commands.registrar().register(autoDepositCommand.build("autodeposit"));
+        });
 
         final var pluginManager = getServer().getPluginManager();
         pluginManager.registerEvents(this, this);
