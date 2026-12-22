@@ -1,6 +1,7 @@
 package com.uravgcode.chestsortplus.settings;
 
 import com.uravgcode.chestsortplus.ChestSortPlus;
+import com.uravgcode.chestsortplus.config.LanguageManager;
 import io.papermc.paper.dialog.Dialog;
 import io.papermc.paper.dialog.DialogResponseView;
 import io.papermc.paper.registry.data.dialog.ActionButton;
@@ -27,7 +28,7 @@ public final class SettingsDialog {
     private static final String OFF_ID = "off";
 
     private final PersistentDataContainer dataContainer;
-    private final var language = ChestSortPlus.instance().language();
+    private final LanguageManager language = ChestSortPlus.instance().language();
 
     public SettingsDialog(Player player) {
         this.dataContainer = player.getPersistentDataContainer();
