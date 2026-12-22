@@ -8,8 +8,6 @@ import com.uravgcode.chestsortplus.settings.SettingsDialog;
 import com.uravgcode.chestsortplus.update.UpdateChecker;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
@@ -45,7 +43,7 @@ public final class ChestSortCommand {
     private int reload(CommandContext<CommandSourceStack> context) {
         ChestSortPlus.instance().reload();
         final var sender = context.getSource().getSender();
-        sender.sendMessage(Component.text("successfully reloaded config", NamedTextColor.GREEN));
+        sender.sendMessage(ChestSortPlus.instance().language().component("command.reload"));
         return Command.SINGLE_SUCCESS;
     }
 }
