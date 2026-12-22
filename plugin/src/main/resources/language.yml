@@ -35,5 +35,10 @@ settings:
     shift-right: "&aShift + 右鍵"
     double-click: "&a連按兩下"
 
+autodeposit:
+  player-only: "&c只有玩家可以使用此指令。"
+  success: "&a快速存放完成！已存入 &e{amount} &a個物品。"
+  empty: "&7附近可使用的箱子中，沒有可存放的相同物品。"
+
 errors:
   missing-language-key: "&c缺少語言設定：{key}"
