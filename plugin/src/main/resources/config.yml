@@ -10,6 +10,11 @@ updates:
   # check for new versions on server startup
   check: true
 
+# Nearby chest quick-stack settings
+autodeposit:
+  # Search radius in blocks (clamped to 1-16)
+  radius: 8
+
 categories:
   # load categories from external yaml files
   # external categories are not automatically updated

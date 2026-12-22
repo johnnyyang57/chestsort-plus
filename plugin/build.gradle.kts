@@ -17,7 +17,6 @@ dependencies {
 
 paperPluginYaml {
     main = "com.uravgcode.chestsortplus.ChestSortPlus"
-    bootstrapper = "com.uravgcode.chestsortplus.ChestSortPlusBootstrap"
     foliaSupported = true
     apiVersion = "26.1"
 
