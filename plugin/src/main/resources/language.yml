@@ -1,0 +1,39 @@
+# ChestSort+ language file
+# Edit any value below to customize text shown to players.
+# Supports legacy Minecraft color codes (&a, &c, &l, etc.).
+
+command:
+  reload: "&a已成功重新載入設定與語言檔。"
+  version:
+    checking: "&7正在檢查插件版本，請稍候..."
+    current: "&7ChestSort+ 版本：&a{version}"
+    latest: "&a目前已是最新版本。"
+    latest-label: "&7最新版本：&a{version}"
+    download-label: "&7下載："
+    download-github: "&7GitHub"
+    download-modrinth: "&a Modrinth"
+    download-hangar: "&9 Hangar"
+    newer: "&c目前使用的版本比最新正式發布版本更新。"
+    failed: "&c無法取得最新版本資訊。"
+  update-available: "&aChestSort+ 有新版本可供下載：{version}"
+
+settings:
+  title-prefix: "&6ChestSort+ "
+  title: "&f設定"
+  done: "&a完成"
+  enabled: "&f啟用 ChestSort+"
+  auto-chest: "&f自動整理箱子"
+  auto-inventory: "&f自動整理背包"
+  quick-transfer: "&f快速物品轉移"
+  keybind: "&f整理快捷操作"
+  option:
+    enabled: "&a啟用"
+    disabled: "&c停用"
+  keybind-option:
+    disabled: "&c停用"
+    shift-left: "&aShift + 左鍵"
+    shift-right: "&aShift + 右鍵"
+    double-click: "&a連按兩下"
+
+errors:
+  missing-language-key: "&c缺少語言設定：{key}"
