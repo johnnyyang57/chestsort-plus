@@ -3,6 +3,7 @@ package com.uravgcode.chestsortplus;
 import com.uravgcode.chestsortplus.comparator.ItemComparator;
 import com.uravgcode.chestsortplus.comparator.MaterialComparator;
 import com.uravgcode.chestsortplus.config.CategoryManager;
+import com.uravgcode.chestsortplus.config.LanguageManager;
 import com.uravgcode.chestsortplus.inventory.InventorySorter;
 import com.uravgcode.chestsortplus.listener.DoubleClickListener;
 import com.uravgcode.chestsortplus.listener.InventoryListener;
@@ -24,6 +25,7 @@ public class ChestSortPlus extends JavaPlugin implements Listener {
 
     private final ConfigUpdater configUpdater;
     private final CategoryManager categoryManager;
+    private final LanguageManager languageManager;
 
     private final DoubleClickListener doubleClickListener;
     private final InventoryListener inventoryListener;
@@ -36,6 +38,7 @@ public class ChestSortPlus extends JavaPlugin implements Listener {
     public ChestSortPlus() {
         this.configUpdater = new ConfigUpdater(this);
         this.categoryManager = new CategoryManager(this);
+        this.languageManager = new LanguageManager(this);
 
         this.doubleClickListener = new DoubleClickListener();
         this.inventoryListener = new InventoryListener();
@@ -68,11 +71,16 @@ public class ChestSortPlus extends JavaPlugin implements Listener {
         saveDefaultConfig();
         reloadConfig();
         configUpdater.updateConfig();
+        languageManager.reload();
 
         final var categories = categoryManager.loadCategories();
         final var materialComparator = new MaterialComparator(categories);
         final var itemComparator = new ItemComparator(materialComparator);
         final var inventorySorter = new InventorySorter(itemComparator);
         inventoryListener.setInventorySorter(inventorySorter);
+    }
+
+    public LanguageManager language() {
+        return languageManager;
     }
 }
